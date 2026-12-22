@@ -26,7 +26,7 @@ Generate and view the Allure report after a test run:
 mvn allure:report
 ```
 
-CI: ![Maven UI Tests](https://github.com/DrNearl/Orangehrm-rbac-automation/actions/workflows/maven-tests.yml/badge.svg)
+CI workflow: [Maven UI Tests](https://github.com/DrNearl/Orangehrm-rbac-automation/actions/workflows/maven-tests.yml)
 
 ## Interview talking points
 
