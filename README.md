@@ -26,7 +26,7 @@ Generate and view the Allure report after a test run:
 mvn allure:report
 ```
 
-CI workflow: [Maven UI Tests](https://github.com/DrNearl/Orangehrm-rbac-automation/actions/workflows/maven-tests.yml)
+CI workflow: [OrangeHRM authentication checks](https://github.com/DrNearl/Orangehrm-rbac-automation/actions/workflows/maven-tests.yml). The CI job runs login, invalid-credential, and logout protection checks. PIM, RBAC provisioning, and leave workflows remain in the full suite because they depend on mutable shared demo data.
 
 ## Interview talking points
 

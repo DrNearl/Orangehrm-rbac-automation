@@ -1,4 +1,4 @@
-name: Maven UI Tests
+name: OrangeHRM CI - Authentication
 on:
   push:
     branches: [main]
@@ -15,8 +15,8 @@ jobs:
           java-version: '17'
           cache: maven
       - uses: browser-actions/setup-chrome@v1
-      - name: Run tests
-        run: mvn clean test -Dbrowser=chrome -Dheadless=true
+      - name: Run stable authentication suite
+        run: mvn clean test -Dbrowser=chrome -Dheadless=true -Dgroups=CI
       - name: Upload test reports and screenshots
         if: always()
         uses: actions/upload-artifact@v4
