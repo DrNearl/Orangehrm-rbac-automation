@@ -1,0 +1,9 @@
+package com.hr.automation.pages;
+import org.openqa.selenium.*;
+public class AdminUserPage extends BasePage {
+ public AdminUserPage(WebDriver driver){super(driver);}
+ public void open(){driver.get(com.hr.automation.config.ConfigReader.baseUrl()+"/web/index.php/admin/viewSystemUsers");}
+ public boolean usersTableVisible(){return !driver.findElements(By.cssSelector(".oxd-table")).isEmpty();}
+ public void createEssUser(String employee,String username,String password){open();safeClick(By.xpath("//button[normalize-space()='Add' or contains(normalize-space(.),'Add')]"));selectCustomDropdownOption("User Role","ESS");String firstName=employee.trim().split("\\s+")[0];selectAutocompleteOption("Employee Name",firstName,employee);selectCustomDropdownOption("Status","Enabled");typeText(By.xpath("//label[normalize-space()='Username']/../following-sibling::div//input"),username);typeText(By.xpath("//label[normalize-space()='Password']/../following-sibling::div//input"),password);typeText(By.xpath("//label[normalize-space()='Confirm Password']/../following-sibling::div//input"),password);safeClick(By.cssSelector("button[type=submit]"));waitForLoadingSpinnerToDisappear();}
+ public void deleteUser(String username){open();By usernameInput=By.xpath("//label[normalize-space()='Username']/ancestor::div[contains(@class,'oxd-input-group')]//input");if(driver.findElements(usernameInput).isEmpty()){expandTableFilter("System Users");wait.until(d->!d.findElements(usernameInput).isEmpty());}typeText(usernameInput,username);safeClick(By.cssSelector("button[type=submit]"));waitForLoadingSpinnerToDisappear();if(driver.findElements(By.cssSelector(".oxd-table-card")).isEmpty())return;safeClick(By.cssSelector(".oxd-table-card input[type=checkbox]"));safeClick(By.xpath("//button[.//i[contains(@class,'bi-trash')]]"));safeClick(By.xpath("//button[normalize-space()='Yes, Delete']"));waitForLoadingSpinnerToDisappear();}
+}

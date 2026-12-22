@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="OrangeHRM Automation" parallel="classes" thread-count="4">
+  <listeners>
+    <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    <listener class-name="com.hr.automation.listeners.TestListener"/>
+  </listeners>
+  <test name="OrangeHRM tests"><packages><package name="com.hr.automation.tests"/></packages></test>
+</suite>

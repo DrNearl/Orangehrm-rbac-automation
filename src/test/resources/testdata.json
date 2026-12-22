@@ -1,0 +1,9 @@
+{
+  "invalidLoginCases": [
+    {"username":"Admin", "password":"wrong-password", "expected":"Invalid credentials"},
+    {"username":"", "password":"", "expected":"Required", "validation":true},
+    {"username":"' OR '1'='1", "password":"anything", "expected":"Invalid credentials", "validation":false}
+  ],
+  "leaveType": "CAN - Vacation",
+  "leaveDays": 2
+}
